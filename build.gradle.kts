@@ -35,7 +35,7 @@ subprojects {
 wrapperUpgrade {
     gradle {
         create("egMobileMoneyAsist") {
-            repo.set("EG-MobileMoney/eg-mobilemoney-asist")
+            repo.set("Tranquilino1/EGMobileMoneyAsist-AI-")
             baseBranch.set("main")
         }
     }
