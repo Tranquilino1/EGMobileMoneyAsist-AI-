@@ -27,7 +27,15 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
+      # The wrapper-upgrade plugin clones this repo and runs ./gradlew there,
+      # so gradlew must be executable in git (100755), not only in this checkout.
+      - name: Ensure gradlew is executable in git
+        run: |
+          chmod +x gradlew
+          if [ "$(git ls-files -s gradlew | cut -d' ' -f1)" != "100755" ]; then
+            git update-index --chmod=+x gradlew
+            git commit -m "ci: make gradlew executable"
+            git push origin HEAD:main
+          fi
       - name: Upgrade Gradle Wrapper
         run: ./gradlew upgradeGradleWrapperEgMobileMoneyAsist
